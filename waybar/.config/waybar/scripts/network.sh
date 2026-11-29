@@ -13,7 +13,8 @@ print() {
         dev=$(awk -F: '$1=="802-11-wireless"{print $3; exit}' <<<"$active")
         local signal
         signal=$(nmcli -t -f IN-USE,SIGNAL dev wifi list --rescan no | awk -F: '$1=="*"{print $2; exit}')
-        text=""; class="wifi"
+        local icons=($'\Uf091f' $'\Uf0922' $'\Uf0925' $'\Uf0928')
+        text=${icons[$(( ${signal:-0} * 4 / 101 ))]}; class="wifi"
         tip="SSID: $wifi\nSignal: ${signal}%\nIP: $(nmcli -g IP4.ADDRESS dev show "$dev" | head -1 | cut -d/ -f1)"
     elif [[ -n $eth ]]; then
         text="󰈀"; class="ethernet"

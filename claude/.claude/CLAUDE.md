@@ -14,6 +14,9 @@ Host system facts: @HOST-SYSTEM.md
 - **Shell Operations**: Use Bash for things like `ls`, `rg`, `find`.
 - **Code Intelligence**: When an LSP tool is available for the file's language, use it (diagnostics, definition, references, hover, symbols) to check semantic correctness and type safety.
 - **Debugging**: When diagnosing crashes, segfaults, hangs, or subtle state bugs in compiled binaries, prefer a real debugger (`gdb`/`lldb` in batch mode, e.g. `gdb -batch -ex run -ex bt --args ./prog`) over speculative print statements or guesses.
+- **PDFs**: read text with `pdftotext -layout file.pdf -` (poppler).
+  Use the Read tool with `pages` only when layout, figures or scans
+  matter. Don't hand-roll PDF parsing in Python.
 - **Language Server & Debug Adapter Installation Policy (Strict)**:
   - Language servers and debug adapters are managed centrally via Neovim/Mason (`~/.local/share/nvim/mason/bin`).
   - When one is missing, do NOT install it via bash, package managers, pip, cargo, or npm. Ask the user to open Neovim, run `:MasonInstall <package>`, and report back.
