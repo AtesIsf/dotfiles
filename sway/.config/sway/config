@@ -259,3 +259,6 @@ exec_always autotiling-rs
 exec_always dunst
 # exec_always nm-applet --indicator
 # exec_always blueman-applet
+
+# machine-local, untracked rules
+include ~/.config/sway-local/*
