@@ -6,6 +6,10 @@
     corner_radius = 10
     
     ### Positioning and Geometry
+    # Always show on the laptop panel, whatever else is connected.
+    monitor = eDP-1
+    follow = none
+
     # "origin" sets the anchor point (top-right is standard for Sway)
     origin = top-right
     # "offset" is (horizontal)x(vertical). 
