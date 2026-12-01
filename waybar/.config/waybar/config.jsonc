@@ -23,7 +23,7 @@
 
     "sway/workspaces": {
         "disable-scroll": true,
-        "all-outputs": false,
+        "all-outputs": true,
         "warp-on-scroll": false,
         "format": "{name}"
     },
