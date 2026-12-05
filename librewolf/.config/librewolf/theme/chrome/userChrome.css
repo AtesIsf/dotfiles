@@ -1,0 +1,58 @@
+/* Kanagawa Dragon for LibreWolf's UI, over the built-in Dark theme.
+   Variable names from ThemeVariableMap and LightweightThemeConsumer in
+   omni.ja; !important beats the theme's inline values. */
+:root {
+  --lwt-accent-color: #12120f !important;
+  --lwt-accent-color-inactive: #12120f !important;
+  --lwt-text-color: #a6a69c !important;
+
+  --tab-background-color-selected: #1d1c19 !important;
+  --tab-text-color-selected: #c5c9c5 !important;
+  --lwt-tab-line-color: #8a9a7b !important;
+  --tab-icon-fill-loading: #8a9a7b !important;
+  --lwt-background-tab-separator-color: #282727 !important;
+
+  --toolbar-background-color: #1d1c19 !important;
+  --toolbar-text-color: #c5c9c5 !important;
+  --toolbarbutton-icon-fill: #c5c9c5 !important;
+  --toolbarbutton-icon-fill-attention: #8a9a7b !important;
+  --toolbarbutton-background-color-hover: #393836 !important;
+  --toolbarbutton-background-color-active: #625e5a !important;
+  --toolbarseparator-color: #393836 !important;
+  --tabs-navbar-separator-color: #12120f !important;
+  --chrome-content-separator-color: #12120f !important;
+
+  --toolbar-field-background-color: #282727 !important;
+  --toolbar-field-text-color: #c5c9c5 !important;
+  --toolbar-field-border-color: transparent !important;
+  --toolbar-field-background-color-focus: #282727 !important;
+  --toolbar-field-text-color-focus: #c5c9c5 !important;
+  --toolbar-field-border-color-focus: #8a9a7b !important;
+  --lwt-toolbar-field-highlight: #8a9a7b !important;
+  --lwt-toolbar-field-highlight-text: #181616 !important;
+  --urlbarview-background-color-selected: #8a9a7b !important;
+  --urlbarview-text-color-selected: #181616 !important;
+
+  --panel-background-color: #1d1c19 !important;
+  --panel-text-color: #c5c9c5 !important;
+  --panel-border-color: #393836 !important;
+
+  --sidebar-background-color: #181616 !important;
+  --sidebar-text-color: #c5c9c5 !important;
+  --sidebar-border-color: #282727 !important;
+  --tabpanel-background-color: #181616 !important;
+
+  --focus-outline-color: #8a9a7b !important;
+
+  /* Accent tokens (LibreWolf's "nova" makes them violet) */
+  --color-accent-primary: #8a9a7b !important;
+  --color-accent-primary-hover: #9caa8f !important;
+  --color-accent-primary-active: #737f66 !important;
+  --color-accent-primary-selected: #8a9a7b !important;
+  --button-text-color-primary: #181616 !important;
+}
+
+/* No window buttons: sway manages windows */
+.titlebar-buttonbox-container {
+  display: none !important;
+}

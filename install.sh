@@ -12,6 +12,7 @@ ALL_PACKAGES=(
     fish
     foot
     gtk
+    librewolf
     nvim
     pi
     rofi
@@ -68,6 +69,32 @@ backup_conflicts() {
     done < <(cd "$DOTFILES_DIR/$pkg" && find . -mindepth 1 \( -type f -o -type l \) -printf "%P\n")
 }
 
+# Point the default LibreWolf profile at the stowed theme. The profile
+# folder name is random per machine, so stow can't target it directly.
+link_librewolf_profile() {
+    local base="${TARGET_DIR}/.config/librewolf/librewolf"
+    local prof
+    prof="$(sed -n 's/^Default=\(.*\.default-release\)$/\1/p' \
+        "$base/profiles.ini" 2>/dev/null | head -n 1)"
+    if [[ -z "$prof" || ! -d "$base/$prof" ]]; then
+        warn "No LibreWolf profile found; start LibreWolf once, then rerun."
+        return
+    fi
+    local f
+    for f in chrome user.js; do
+        if [[ -L "$base/$prof/$f" ]]; then
+            continue
+        fi
+        if [[ -e "$base/$prof/$f" ]]; then
+            mkdir -p "$BACKUP_DIR"
+            warn "Backing up existing: $base/$prof/$f"
+            mv "$base/$prof/$f" "$BACKUP_DIR/librewolf-$f"
+        fi
+        ln -s "../../theme/$f" "$base/$prof/$f"
+        info "Linked LibreWolf profile $f"
+    done
+}
+
 # Main installation
 main() {
     local dry_run=0
@@ -110,6 +137,9 @@ main() {
         if [[ $dry_run -eq 0 ]]; then
             backup_conflicts "$pkg"
             stow -v -R -d "$DOTFILES_DIR" -t "$TARGET_DIR" "$pkg"
+            if [[ "$pkg" == librewolf ]]; then
+                link_librewolf_profile
+            fi
         else
             stow -n -v -R -d "$DOTFILES_DIR" -t "$TARGET_DIR" "$pkg"
         fi

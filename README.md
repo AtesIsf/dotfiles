@@ -9,14 +9,15 @@ Configurations are organized into independent modular packages targeting `$HOME`
 | Package | Target | Description |
 | :--- | :--- | :--- |
 | `fish` | `~/.config/fish` | Fish shell configuration |
-| `foot` | `~/.config/foot` | Foot terminal emulator & Nordic theme |
+| `foot` | `~/.config/foot` | Foot terminal emulator & Kanagawa Dragon theme |
 | `nvim` | `~/.config/nvim` | Neovim configuration |
 | `sway` | `~/.config/sway` | Sway Wayland compositor config |
 | `waybar` | `~/.config/waybar` | Waybar status bar config & style |
 | `swaylock` | `~/.config/swaylock` | Swaylock configuration |
 | `rofi` | `~/.config/rofi` | Rofi launcher configuration |
 | `dunst` | `~/.config/dunst` | Dunst notification daemon |
-| `gtk` | `~/.config/gtk-{3,4}.0` | GTK 3 & GTK 4 dark Rosé Pine theme settings |
+| `librewolf` | `~/.config/librewolf/theme` | LibreWolf CSS theme |
+| `gtk` | `~/.config/gtk-{3,4}.0` | GTK 3 & 4 Kanagawa Dragon colours |
 | `scripts` | `~/Scripts` | User utility scripts (wallpaper randomizer) |
 | `pi` | `~/.pi/agent` | Pi agent settings, prompts, extensions, and skills |
 
