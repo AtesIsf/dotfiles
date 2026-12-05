@@ -1,0 +1,130 @@
+#!/usr/bin/env python3
+"""Build the buuf-kanagawa icon theme from Buuf For Many Desktops.
+
+Each pixel's hue snaps to the nearest Kanagawa Dragon color, its
+saturation is pulled toward that color's, its brightness is kept so
+Buuf's painted shading survives. Then apps Buuf lacks get links to the
+closest Buuf icon, and the GTK icon cache is rebuilt.
+
+usage: buuf-kanagawa [SRC] [DST]
+  SRC  Buuf checkout   (default ~/.local/share/icons/buuf-nestort)
+  DST  theme to write  (default ~/.local/share/icons/buuf-kanagawa,
+                        replaced if it exists)
+Needs Pillow and gtk-update-icon-cache.
+"""
+import colorsys
+import os
+import shutil
+import subprocess
+import sys
+from PIL import Image
+
+PALETTE = ["c4746e", "b6927b", "c4b28a", "8a9a7b", "87a987",
+           "8ea4a2", "8ba4b0", "8992a7", "a292a3"]
+SAT_GAIN = 1.3   # out sat = palette sat * gain * in sat, capped
+
+# Icon= names of installed apps -> closest Buuf icon
+APP_ICONS = {
+    "bluetui-logo-anim": "bluetooth",
+    "com.discordapp.Discord": "discord",
+    "org.fontforge.FontForge": "fontforge",
+    "foot": "utilities-terminal",
+    "mupdf-icon": "xpdf",
+    "nvim": "vim",
+    "org.prismlauncher.PrismLauncher": "minecraft",
+    "rofi": "system-run",
+    "com.spotify.Client": "org.gnome.Music",
+    "com.valvesoftware.Steam": "steam",
+    "org.pwmt.zathura": "gnome-pdf",
+    "us.zoom.Zoom": "camera-web",
+    "mpv": "mplayer",
+    "librewolf": "firefox",
+}
+
+HS = []
+for p in PALETTE:
+    r, g, b = (int(p[i:i + 2], 16) / 255 for i in (0, 2, 4))
+    h, s, _ = colorsys.rgb_to_hsv(r, g, b)
+    HS.append((h * 255, s))
+
+
+def nearest(h):
+    def dist(t):
+        d = abs(h - t[0])
+        return min(d, 255 - d)
+    return min(range(len(HS)), key=lambda i: dist(HS[i]))
+
+
+OWNER = [nearest(h) for h in range(256)]
+MASKS = [[255 if OWNER[h] == i else 0 for h in range(256)]
+         for i in range(len(HS))]
+
+
+def recolor(im):
+    im = im.convert("RGBA")
+    alpha = im.getchannel("A")
+    h, s, v = im.convert("RGB").convert("HSV").split()
+    out_h = Image.new("L", im.size)
+    out_s = Image.new("L", im.size)
+    for i, (th, ts) in enumerate(HS):
+        mask = h.point(MASKS[i])
+        gain = ts * SAT_GAIN
+        out_h.paste(int(th), mask=mask)
+        out_s.paste(s.point(lambda x, g=gain: min(255, int(x * g))),
+                    mask=mask)
+    rgb = Image.merge("HSV", (out_h, out_s, v)).convert("RGB")
+    rgb.putalpha(alpha)
+    return rgb
+
+
+def link_apps(dst):
+    apps = os.path.join(dst, "apps")
+    for name, target in APP_ICONS.items():
+        link = os.path.join(apps, name + ".png")
+        if os.path.lexists(link):
+            continue
+        for d in sorted(os.listdir(dst)):
+            if os.path.exists(os.path.join(dst, d, target + ".png")):
+                rel = target + ".png" if d == "apps" else \
+                    os.path.join("..", d, target + ".png")
+                os.symlink(rel, link)
+                break
+        else:
+            print("no Buuf icon", target, "for", name, file=sys.stderr)
+
+
+def main():
+    icons = os.path.expanduser("~/.local/share/icons")
+    src = sys.argv[1] if len(sys.argv) > 1 else \
+        os.path.join(icons, "buuf-nestort")
+    dst = sys.argv[2] if len(sys.argv) > 2 else \
+        os.path.join(icons, "buuf-kanagawa")
+    if not os.path.isfile(os.path.join(src, "index.theme")):
+        sys.exit(f"not an icon theme: {src}")
+    if os.path.exists(dst):
+        shutil.rmtree(dst)
+    shutil.copytree(src, dst, symlinks=True,
+                    ignore=shutil.ignore_patterns(".git"))
+    n = 0
+    for root, _, files in os.walk(dst):
+        if "cursor" in root:
+            continue
+        for f in files:
+            p = os.path.join(root, f)
+            if f.endswith(".png") and not os.path.islink(p):
+                recolor(Image.open(p)).save(p)
+                n += 1
+    index = os.path.join(dst, "index.theme")
+    with open(index) as f:
+        text = f.read()
+    with open(index, "w") as f:
+        f.write(text.replace("Name=Buuf For Many Desktops",
+                             "Name=Buuf Kanagawa Dragon", 1))
+    link_apps(dst)
+    subprocess.run(["gtk-update-icon-cache", "-f", "-q", "-t", dst],
+                   check=True)
+    print(f"recolored {n} icons into {dst}")
+
+
+if __name__ == "__main__":
+    main()

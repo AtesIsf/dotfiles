@@ -1,0 +1,20 @@
+#!/bin/bash
+# Show the 16 terminal colors: normal row, bright row, then text samples.
+
+names=(black red green yellow blue magenta cyan white)
+
+for row in 0 8; do
+	for i in {0..7}; do
+		printf '\e[48;5;%dm      \e[0m' $((row + i))
+	done
+	echo
+done
+echo
+
+for i in {0..7}; do
+	printf '\e[38;5;%dm%-8s\e[0m \e[38;5;%dm%s\e[0m\n' \
+		"$i" "${names[i]}" $((i + 8)) "bright ${names[i]}"
+done
+echo
+printf 'normal  \e[1mbold\e[0m  \e[2mdim\e[0m  \e[3mitalic\e[0m  '
+printf '\e[4munderline\e[0m  \e[7mreverse\e[0m\n'
