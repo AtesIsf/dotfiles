@@ -15,11 +15,11 @@ yellow="${ESC}[33m"
 magenta="${ESC}[35m"
 reset="${ESC}[0m"
 
-lc="${reset}${bold}${magenta}"      # labels
-nc="${reset}${bold}${magenta}"      # user and hostname
+lc="${reset}${bold}${green}"      # labels
+nc="${reset}${bold}${green}"      # user and hostname
 ic="${reset}"                       # info
-c0="${reset}${bold}${magenta}"      # first color
-c1="${reset}${magenta}"             # second color
+c0="${reset}${bold}${green}"      # first color
+c1="${reset}${green}"             # second color
 
 ## INFO
 
