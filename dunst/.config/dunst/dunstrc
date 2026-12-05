@@ -27,24 +27,26 @@
     ### Disable Icons/Images
     icon_position = left
     max_icon_size = 32
+    enable_recursive_icon_lookup = true
+    icon_theme = "buuf-kanagawa, Adwaita"
 
     ### Text Alignment
     alignment = center
 
 [urgency_low]
-    background = "#191724"
-    foreground = "#e0def4"
-    frame_color = "#31748f"
+    background = "#181616"
+    foreground = "#c5c9c5"
+    frame_color = "#8ba4b0"
     timeout = 5
 
 [urgency_normal]
-    background = "#191724"
-    foreground = "#e0def4"
-    frame_color = "#c4a7e7"
+    background = "#181616"
+    foreground = "#c5c9c5"
+    frame_color = "#8a9a7b"
     timeout = 10
 
 [urgency_critical]
-    background = "#191724"
-    foreground = "#e0def4"
-    frame_color = "#eb6f92"
+    background = "#181616"
+    foreground = "#c5c9c5"
+    frame_color = "#c4746e"
     timeout = 0

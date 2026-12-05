@@ -34,7 +34,7 @@ require("lazy").setup({
     },
     "nvim-tree/nvim-web-devicons",
     "nvim-lualine/lualine.nvim",
-    { "rose-pine/neovim", name = "rose-pine", lazy = false, priority = 1000 },
+    { "rebelot/kanagawa.nvim", lazy = false, priority = 1000 },
 })
 
 local builtin = require('telescope.builtin')
@@ -60,14 +60,17 @@ vim.api.nvim_create_autocmd('FileType', {
     end,
 })
 
-require("rose-pine").setup({
-    variant = "main",
-    dark_variant = "main",
+require("kanagawa").setup({
+    theme = "dragon",
+    background = { dark = "dragon" },
+    colors = {
+        theme = { all = { ui = { bg_gutter = "none" } } },
+    },
 })
-vim.cmd("colorscheme rose-pine")
+vim.cmd("colorscheme kanagawa-dragon")
 
 require('lualine').setup({
-    options = { theme = 'rose-pine' }
+    options = { theme = 'kanagawa' }
 })
 
 -- Your general Neovim settings

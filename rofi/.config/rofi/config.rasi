@@ -1,5 +1,6 @@
 configuration {
     show-icons: true;
+    icon-theme: "buuf-kanagawa";
     font: "Cascadia Code 16";
 
     display-ssh:    "󰣀 ssh:";
@@ -10,4 +11,4 @@ configuration {
     display-filebrowser: "󰉋 filebrowser:";
 }
 
-@theme "~/.config/rofi/rose-pine.rasi"
+@theme "~/.config/rofi/kanagawa-dragon.rasi"

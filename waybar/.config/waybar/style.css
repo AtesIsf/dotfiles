@@ -1,16 +1,16 @@
-/* --- Rosé Pine Main Palette --- */
-@define-color base      #191724;
-@define-color surface   #1f1d2e;
-@define-color overlay   #26233a;
-@define-color muted     #6e6a86;
-@define-color subtle    #908caa;
-@define-color text      #e0def4;
-@define-color love      #eb6f92;
-@define-color gold      #f6c177;
-@define-color rose      #ebbcba;
-@define-color pine      #31748f;
-@define-color foam      #9ccfd8;
-@define-color iris      #c4a7e7;
+/* --- Kanagawa Dragon Palette --- */
+@define-color bg        #181616;
+@define-color surface   #282727;
+@define-color overlay   #393836;
+@define-color muted     #625e5a;
+@define-color subtle    #a6a69c;
+@define-color text      #c5c9c5;
+@define-color red       #c4746e;
+@define-color yellow    #c4b28a;
+@define-color orange    #b6927b;
+@define-color blue      #8ba4b0;
+@define-color aqua      #8ea4a2;
+@define-color accent    #8a9a7b;
 
 * {
     /* Added Symbols Nerd Font and Noto Color Emoji */
@@ -22,7 +22,7 @@
 }
 
 window#waybar {
-    background-color: @base;
+    background-color: @bg;
     color: @text;
 }
 
@@ -63,13 +63,13 @@ window#waybar {
 }
 
 #workspaces button.focused, #workspaces button.active {
-    background-color: @iris;
-    color: @base; /* Dark text on bright iris for readability */
+    background-color: @accent;
+    color: @bg; /* Dark text on sage accent for readability */
 }
 
 #workspaces button.urgent {
-    background-color: @love;
-    color: @base;
+    background-color: @red;
+    color: @bg;
 }
 
 /* Mode indicator (e.g., resize mode) */
@@ -87,12 +87,12 @@ window#waybar {
 
 @keyframes blink {
     to {
-        color: @love;
+        color: @red;
     }
 }
 
 #battery.critical:not(.charging) {
-    color: @love;
+    color: @red;
     animation-name: blink;
     animation-duration: 0.5s;
     animation-timing-function: steps(12);

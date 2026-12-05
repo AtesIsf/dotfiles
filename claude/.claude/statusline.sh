@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
-# Rosé Pine status line: <model> | <effort> | <context %>
+# Kanagawa Dragon status line: <model> | <effort> | <context %>
 in=$(cat)
 
-rose=$'\e[38;2;235;188;186m' iris=$'\e[38;2;196;167;231m' foam=$'\e[38;2;156;207;216m'
-gold=$'\e[38;2;246;193;119m' love=$'\e[38;2;235;111;146m' muted=$'\e[38;2;110;106;134m' r=$'\e[0m'
+e=$'\e[38;2;'
+orange="${e}182;146;123m" sage="${e}138;154;123m" aqua="${e}142;164;162m"
+yellow="${e}196;178;138m" red="${e}196;116;110m" muted="${e}98;94;90m"
+r=$'\e[0m'
 
 IFS=$'\t' read -r model effort ctx < <(jq -r '[
   (.model.display_name // "?"),
@@ -11,6 +13,7 @@ IFS=$'\t' read -r model effort ctx < <(jq -r '[
   ((.context_window.used_percentage // 0) | floor)
 ] | @tsv' <<<"$in")
 
-c=$foam; [ "$ctx" -ge 60 ] && c=$gold; [ "$ctx" -ge 85 ] && c=$love
+c=$aqua; [ "$ctx" -ge 60 ] && c=$yellow; [ "$ctx" -ge 85 ] && c=$red
 sep=" ${muted}|${r} "
-printf '%s' "${rose}${model}${r}${sep}${iris}${effort}${r}${sep}${c}${ctx}%${r}"
+printf '%s' "${orange}${model}${r}${sep}${sage}${effort}${r}${sep}"
+printf '%s' "${c}${ctx}%${r}"

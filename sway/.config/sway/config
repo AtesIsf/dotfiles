@@ -223,29 +223,29 @@ bindsym --locked XF86MonBrightnessDown exec brightnessctl set 5%-
 
 # Screenshots
 bindsym Print exec grim -o eDP-1 ~/Pictures/Screenshots/$(date +%Y-%m-%d:%H-%M-%S).png && notify-send "Fullscreen Screenshot Captured"
-bindsym $mod+Shift+s exec grim -g "$(slurp -b 19172499 -c c4a7e7)" ~/Pictures/Screenshots/$(date +%Y-%m-%d:%H-%M-%S).png && notify-send "Screenshot Captured"
+bindsym $mod+Shift+s exec grim -g "$(slurp -b 18161699 -c 8a9a7b)" ~/Pictures/Screenshots/$(date +%Y-%m-%d:%H-%M-%S).png && notify-send "Screenshot Captured"
 
 # Colors
-# --- Rosé Pine Main Palette Colors ---
-set $base       #191724
-set $surface    #1f1d2e
-set $overlay    #26233a
-set $muted      #6e6a86
-set $subtle     #908caa
-set $text       #e0def4
-set $love       #eb6f92
-set $gold       #f6c177
-set $rose       #ebbcba
-set $pine       #31748f
-set $foam       #9ccfd8
-set $iris       #c4a7e7
+# --- Kanagawa Dragon Palette Colors ---
+set $bg         #181616
+set $surface    #282727
+set $overlay    #393836
+set $muted      #625e5a
+set $subtle     #a6a69c
+set $text       #c5c9c5
+set $red        #c4746e
+set $yellow     #c4b28a
+set $orange     #b6927b
+set $blue       #8ba4b0
+set $aqua       #8ea4a2
+set $accent     #8a9a7b
 
 # --- Window Colors ---
 # Class                  border    backgr.   text      indicator child_border
-client.focused           $iris     $base     $text     $iris     $iris
-client.focused_inactive  $overlay  $base     $text     $overlay  $overlay
-client.unfocused         $surface  $base     $text     $surface  $surface
-client.urgent            $love     $base     $text     $love     $love
+client.focused           $accent   $bg       $text     $accent   $accent
+client.focused_inactive  $overlay  $bg       $text     $overlay  $overlay
+client.unfocused         $surface  $bg       $text     $surface  $surface
+client.urgent            $red      $bg       $text     $red      $red
 
 bar {
     swaybar_command waybar

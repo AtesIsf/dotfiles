@@ -43,5 +43,5 @@
   "enabledPlugins": {
     "clangd-lsp@claude-plugins-official": true
   },
-  "theme": "custom:rose-pine"
+  "theme": "custom:kanagawa-dragon"
 }
