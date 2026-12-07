@@ -50,9 +50,9 @@ window#waybar {
 
 /* Workspace buttons */
 #workspaces button {
-    padding: 4px 5px;
+    padding: 4px 3px;
     margin: 4px 2px;
-    min-width: 28px;
+    min-width: 20px;
     background-color: transparent;
     color: @text;
     border-radius: 2px; /* Slight rounding looks nice, remove if you want harsh squares */
