@@ -32,4 +32,8 @@ function ls --wraps=eza
 end
 alias grep='grep --color=auto'
 
+# Pure prompt accents: Kanagawa Dragon
+set -g pure_color_primary 8ba4b0 # dragon blue: directory
+set -g pure_color_success 8a9a7b # dragon green: prompt symbol
+
 set -gx PATH "/home/ats/.local/bin" $PATH
