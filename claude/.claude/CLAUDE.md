@@ -38,7 +38,9 @@ Host system facts: @HOST-SYSTEM.md
 
 # Evidence tags
 
-In replies to me, end each factual claim I might rely on with one tag:
+In replies to me, end each factual claim I might rely on with one tag.
+Write the whole tag as one inline code span, so it shows in color, with no
+backticks inside it:
 
 - `(SRC: <file:line, URL or command>)`: **source**. Checked this session:
   the source says it directly, or I ran it and saw it.
