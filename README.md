@@ -43,8 +43,8 @@ emerge --ask app-admin/stow
 
 ## Quick Start
 
-### 1. Install the default packages
-Run the installer to stow every package except `claude` and `fontconfig` (conflicting files will be safely moved to `~/.dotfiles_backup/`):
+### 1. Install all configurations
+Run the installer to stow all packages (conflicting files will be safely moved to `~/.dotfiles_backup/`):
 ```bash
 ./install.sh
 ```
@@ -52,10 +52,6 @@ Run the installer to stow every package except `claude` and `fontconfig` (confli
 ### 2. Install specific packages
 ```bash
 ./install.sh sway waybar foot
-```
-`claude` and `fontconfig` are only installed when named:
-```bash
-./install.sh claude fontconfig
 ```
 
 ### 3. Dry-run mode

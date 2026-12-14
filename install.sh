@@ -8,8 +8,10 @@ BACKUP_DIR="${HOME}/.dotfiles_backup/$(date +%Y%m%d_%H%M%S)"
 
 # List of available packages
 ALL_PACKAGES=(
+    claude
     dunst
     fish
+    fontconfig
     foot
     gtk
     librewolf
@@ -136,6 +138,11 @@ main() {
 
         if [[ $dry_run -eq 0 ]]; then
             backup_conflicts "$pkg"
+            # A real ~/.claude keeps stow from linking the whole folder,
+            # which would put chat history inside this public repo.
+            if [[ "$pkg" == claude ]]; then
+                mkdir -p "$TARGET_DIR/.claude"
+            fi
             stow -v -R -d "$DOTFILES_DIR" -t "$TARGET_DIR" "$pkg"
             if [[ "$pkg" == librewolf ]]; then
                 link_librewolf_profile
