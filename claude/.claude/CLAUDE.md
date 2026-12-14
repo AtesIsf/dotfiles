@@ -40,9 +40,10 @@ Host system facts: @HOST-SYSTEM.md
 
 In replies to me, end each factual claim I might rely on with one tag:
 
-- `(SRC: <file:line, URL or command>)`: **source**. Checked this session.
-- `(INF)`: **inference**. Deduced from things I checked; conclusion not
-  confirmed.
+- `(SRC: <file:line, URL or command>)`: **source**. Checked this session:
+  the source says it directly, or I ran it and saw it.
+- `(INF)`: **inference**. Deduced from `SRC` or `TRG` facts; conclusion
+  not confirmed.
 - `(TRG)`: **training**. Well-established, but from memory; not checked.
 - `(JAR)`: **just about right**. Vague memory or a guess, or deduced from
   one.
