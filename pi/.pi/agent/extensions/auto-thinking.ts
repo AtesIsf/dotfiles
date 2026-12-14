@@ -31,8 +31,8 @@ function evaluatePromptComplexity(text: string): EvaluationResult {
   if (activeSkill === "garv" || lower.startsWith("/skill:garv") || lower.includes("garv")) {
     return { level: "low", reason: "garv subagent orchestration" };
   }
-  if (activeSkill === "brainstorming" || lower.startsWith("/skill:brainstorming") || lower.includes("brainstorming")) {
-    return { level: "medium", reason: "brainstorming design" };
+  if (activeSkill === "balthazar" || lower.startsWith("/skill:balthazar") || lower.includes("balthazar")) {
+    return { level: "medium", reason: "balthazar design" };
   }
   if (activeSkill === "ogur" || lower.startsWith("/skill:ogur") || lower.includes("ogur")) {
     return { level: "low", reason: "ogur minimal dev" };
