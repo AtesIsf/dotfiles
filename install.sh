@@ -147,6 +147,12 @@ main() {
             if [[ "$pkg" == librewolf ]]; then
                 link_librewolf_profile
             fi
+            local link_skills="$TARGET_DIR/Projects/agent-skills"
+            link_skills+="/scripts/link-claude.sh"
+            if [[ "$pkg" == claude && -x "$link_skills" ]]; then
+                info "Linking agent-skills into ~/.claude/skills..."
+                "$link_skills"
+            fi
         else
             stow -n -v -R -d "$DOTFILES_DIR" -t "$TARGET_DIR" "$pkg"
         fi
@@ -154,12 +160,6 @@ main() {
 
     if [[ -d "$BACKUP_DIR" ]]; then
         info "Conflicting files were backed up safely to: $BACKUP_DIR"
-    fi
-
-    # Link agent skills if the repository exists
-    if [[ -x "${TARGET_DIR}/Projects/agent-skills/scripts/link-pi.sh" ]]; then
-        info "Linking agent-skills into ~/.pi/agent/skills..."
-        "${TARGET_DIR}/Projects/agent-skills/scripts/link-pi.sh"
     fi
 
     success "Dotfiles installation complete!"
