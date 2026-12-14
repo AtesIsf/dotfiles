@@ -35,3 +35,21 @@ Host system facts: @HOST-SYSTEM.md
 - If a skill names a model and effort, use those instead.
 - Orchestrate multi-step work yourself with the Agent tool; don't use saved
   workflows.
+
+# Evidence tags
+
+In replies to me, end each factual claim I might rely on with one tag:
+
+- `(SRC: <file:line, URL or command>)`: **source**. Checked this session.
+- `(INF)`: **inference**. Deduced from things I checked; conclusion not
+  confirmed.
+- `(TRG)`: **training**. Well-established, but from memory; not checked.
+- `(JAR)`: **just about right**. Vague memory or a guess, or deduced from
+  one.
+
+If torn between two, use the weaker. A subagent's claim is `INF` at best
+until you check it. If a `JAR` or `INF` claim decides what to do next,
+check it first when that is cheap. If you don't know, say so.
+
+Don't tag code, files, commits, drafts, opinions, questions, or routine
+reports of what you just did. Tag claims, not every sentence.
