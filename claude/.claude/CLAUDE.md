@@ -20,12 +20,18 @@ Host system facts: @HOST-SYSTEM.md
 - **Language Server & Debug Adapter Installation Policy (Strict)**:
   - Language servers and debug adapters are managed centrally via Neovim/Mason (`~/.local/share/nvim/mason/bin`).
   - When one is missing, do NOT install it via bash, package managers, pip, cargo, or npm. Ask the user to open Neovim, run `:MasonInstall <package>`, and report back.
-- **Ogur by default**: On any coding task (writing, fixing, refactoring, reviewing, planning, choosing dependencies) follow the `ogur` skill at level `full` unless I pick another level or say "stop ogur". Load it with the Skill tool if it isn't already loaded. Delegated agents: `worker`, `planner` and `reviewer` preload it; when spawning any other agent for coding work, tell it to follow ogur.
+- **Ogur by default**: On any coding task (writing, fixing, refactoring, reviewing, planning, choosing dependencies) follow the `ogur` skill at level `full` unless I pick another level or say "stop ogur". Load it with the Skill tool if it isn't already loaded. When spawning an agent for coding work, tell it to load and follow ogur.
 - **Communication Style**:
   - Be concise in your responses.
   - Show file paths clearly when working with files.
 
-# Subagents & workflows
+# Subagents
 
-- Agents `scout` (haiku/low), `worker` (sonnet/medium), `planner` and `reviewer` (opus/xhigh) carry their own model and effort; don't override them unless asked.
-- Saved workflows in `~/.claude/workflows/`: `garv`, `implement`, `scout-and-plan`. The `/garv`, `/implement` and `/scout-and-plan` commands are the user's opt-in to run them.
+- For every agent you spawn, set `model` and `effort` yourself to fit the
+  task. This is my explicit request to set both:
+  - `haiku` / `low`: searching, reading, summarizing.
+  - `sonnet` / `medium`: well-specified edits, writing and running tests.
+  - `opus` / `high` or `xhigh`: planning, review, subtle bugs.
+- If a skill names a model and effort, use those instead.
+- Orchestrate multi-step work yourself with the Agent tool; don't use saved
+  workflows.

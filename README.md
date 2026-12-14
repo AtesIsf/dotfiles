@@ -9,7 +9,7 @@ Configurations are organized into independent modular packages targeting `$HOME`
 
 | Package | Target | Description |
 | :--- | :--- | :--- |
-| `claude` | `~/.claude` | Claude Code settings, agents, commands, workflows, hooks, and themes |
+| `claude` | `~/.claude` | Claude Code settings, global instructions, hooks, and themes |
 | `fish` | `~/.config/fish` | Fish shell configuration |
 | `fontconfig` | `~/.config/fontconfig` | Default fonts (Cascadia Code NF) |
 | `foot` | `~/.config/foot` | Foot terminal emulator & Kanagawa Dragon theme |
